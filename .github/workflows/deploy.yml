@@ -38,6 +38,6 @@ jobs:
           key: ${{ secrets.EC2_SSH_KEY }}
           script: |
             pkill -f "serve" || true
-            npx serve -s /opt/react-app -l 3000 > /var/log/apps/react.log 2>&1 &
+            nohup npx serve -s /opt/react-app -l 3000 > /var/log/apps/react.log 2>&1 &
             sudo systemctl restart nginx
             echo "✅ React deployed and served on port 3000"
