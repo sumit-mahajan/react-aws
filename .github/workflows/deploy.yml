@@ -7,6 +7,7 @@ on:
 jobs:
   deploy:
     runs-on: ubuntu-latest
+
     steps:
       - uses: actions/checkout@v4
 
@@ -23,17 +24,17 @@ jobs:
         uses: appleboy/scp-action@v0.1.7
         with:
           host: ${{ secrets.EC2_HOST }}
-          username: webapps
+          username: ec2-user
           key: ${{ secrets.EC2_SSH_KEY }}
           source: "dist/"
           target: "/opt/react-app/"
           strip_components: 1
 
-      - name: Restart React app service
+      - name: Restart React app
         uses: appleboy/ssh-action@v1.0.3
         with:
           host: ${{ secrets.EC2_HOST }}
-          username: webapps
+          username: ec2-user
           key: ${{ secrets.EC2_SSH_KEY }}
           script: |
             pkill -f "serve" || true
